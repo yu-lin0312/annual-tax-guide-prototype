@@ -1,16 +1,39 @@
-# React + Vite
+# 年度報稅引導系統 (Annual Tax Guide Prototype)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+這是一個使用 React 和 Tailwind CSS 建立的年度報稅引導系統原型。旨在提供一個專業、直覺且美觀的報稅流程體驗。
 
-Currently, two official plugins are available:
+## 視覺與功能特點
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **專業配色**：使用深灰色背景 (Slate) 搭配置中的白色卡片，營造穩定專業感。
+- **進度導覽**：頂部設有醒目的進度條，明確標示申報階段。
+- **平滑轉場**：步驟切換時具有自然的淡入與位移動畫。
+- **響應式設計**：完美適應手機與桌面裝置，行動版會顯示簡化資訊。
+- **技術架構**：
+  - React (Vite)
+  - Tailwind CSS v4
+  - SVG 圖示 (無 Emoji)
+  - Google Fonts (Inter & Noto Sans TC)
 
-## React Compiler
+## 申報流程
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **帶入資料**：模擬載入國稅局所得資料（包含骨架屏動畫）。
+2. **基本資訊**：簡易的個人資料確認表單。
+3. **核對扣除額**：提供標準與特別扣除額勾選。
+4. **稅額試算**：自動計算所得淨額與預估應繳/退稅金額。
+5. **繳費完成**：提供多種繳費途徑選擇，並顯示申報成功結果。
 
-## Expanding the ESLint configuration
+## 如何啟動
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# 安裝相依套件
+npm install
+
+# 啟動開發伺服器
+npm run dev
+```
+
+## 專案結構
+
+- `src/components/`：包含各步驟的獨立元件。
+- `src/App.jsx`：主邏輯與狀態管理。
+- `src/index.css`：設計系統與動畫定義。

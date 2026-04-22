@@ -1,27 +1,21 @@
-# 將靜態內容部署到 GitHub Pages 的簡易工作流程
+# 將靜態內容部署到 GitHub Pages 的工作流程
 name: Deploy static content to Pages
 
 on:
-  # 僅在推送到預設分支時執行。
   push:
     branches: ["main"]
-
-  # 允許您從 Actions 標籤手動執行此工作流程
   workflow_dispatch:
 
-# 設定 GITHUB_TOKEN 的權限，以允許部署到 GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# 允許只有一個並發的部署，跳過正在執行和最新排隊之間的執行中佇列。
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # 單次部署工作
   deploy:
     environment:
       name: github-pages
@@ -30,22 +24,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22 # 升級到較新的版本
           cache: "npm"
+
       - name: Install dependencies
-        run: npm ci
+        run: npm install # 改用 install 增加相容性
+
       - name: Build
         run: npm run build
+
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # 上傳 dist 資料夾 (Vite 預設的打包輸出資料夾)
           path: "./dist"
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
